@@ -26,6 +26,7 @@ from url_safety import (  # noqa: E402  (sys.path massage above is intentional)
     make_safe_playwright_route_handler,
     validate_url_strict,
 )
+from browser_launch import launch_chromium  # noqa: E402
 
 
 def normalize_url(url: str) -> tuple[str, ParseResult]:
@@ -95,7 +96,7 @@ def analyze_visual(url: str, timeout: int = 30000) -> dict:
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = launch_chromium(p)
 
             # Desktop analysis
             desktop = browser.new_context(viewport={"width": 1920, "height": 1080})

@@ -40,6 +40,7 @@ from url_safety import (  # noqa: E402  (sys.path massage above is intentional)
     make_safe_playwright_route_handler,
     validate_url_strict,
 )
+from browser_launch import launch_chromium  # noqa: E402
 
 
 VIEWPORTS = {
@@ -123,7 +124,7 @@ def capture_screenshot(
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = launch_chromium(p)
             context = browser.new_context(
                 viewport={"width": vp["width"], "height": vp["height"]},
                 device_scale_factor=2 if viewport == "mobile" else 1,

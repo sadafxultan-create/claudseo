@@ -104,6 +104,7 @@ from url_safety import (  # noqa: E402  (sys.path massage above is intentional)
     safe_requests_get,
     validate_url_strict,
 )
+from browser_launch import launch_chromium  # noqa: E402
 
 
 VIEWPORTS: dict[str, dict[str, int]] = {
@@ -399,7 +400,7 @@ def render_page(
 
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True)
+                browser = launch_chromium(p)
                 context = browser.new_context(
                     viewport={"width": vp["width"], "height": vp["height"]},
                     device_scale_factor=vp["device_scale"],
